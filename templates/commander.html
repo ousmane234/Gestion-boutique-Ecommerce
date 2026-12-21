@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Commander{% endblock %}{% block content %}
+<h1 class="h3 mb-3">Valider ma commande</h1>
+<p>{{ lignes|length }} produit(s) – total <strong>{{ total }} FCFA</strong></p>
+<form method="post" class="card card-body">
+<h2 class="h5">Adresse de livraison</h2>
+{% for a in adresses %}<div class="form-check"><input class="form-check-input" type="radio" name="adresse" value="{{ a.id_adresse }}" id="a{{ a.id_adresse }}" {{ 'checked' if loop.first }}>
+<label class="form-check-label" for="a{{ a.id_adresse }}">{{ a.rue or '' }} {{ a.quartier }}, {{ a.ville }} {{ '(' ~ a.repere ~ ')' if a.repere }}</label></div>{% endfor %}
+<div class="form-check mb-2"><input class="form-check-input" type="radio" name="adresse" value="nouvelle" id="an" {{ 'checked' if not adresses }}><label class="form-check-label" for="an">Nouvelle adresse</label></div>
+<div class="row g-2 mb-3"><div class="col-md-3"><input class="form-control" name="rue" placeholder="Rue"></div>
+<div class="col-md-3"><input class="form-control" name="quartier" placeholder="Quartier"></div>
+<div class="col-md-3"><input class="form-control" name="ville" placeholder="Ville"></div>
+<div class="col-md-3"><input class="form-control" name="repere" placeholder="Point de repère"></div></div>
+<h2 class="h5">Mode de paiement <small class="text-muted">(simulé, aucun argent n'est débité)</small></h2>
+{% for m in modes %}<div class="form-check"><input class="form-check-input" type="radio" name="mode" value="{{ m.id_mode }}" id="m{{ m.id_mode }}" required>
+<label class="form-check-label" for="m{{ m.id_mode }}">{{ m.libelle }}</label></div>{% endfor %}
+<button class="btn btn-success mt-3">Confirmer la commande</button></form>{% endblock %}

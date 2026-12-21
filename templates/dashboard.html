@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Tableau de bord{% endblock %}{% block content %}
+<h1 class="h3 mb-3">Tableau de bord</h1><div class="row g-3">
+<div class="col-md-6"><div class="card"><div class="card-header">Chiffre d'affaires par mois (commandes livrées)</div><table class="table mb-0">{% for r in ca %}<tr><td>{{ r.mois }}</td><td class="text-end">{{ r.ca }} FCFA</td></tr>{% else %}<tr><td>Aucune vente livrée</td></tr>{% endfor %}</table></div></div>
+<div class="col-md-6"><div class="card"><div class="card-header">Meilleures ventes</div><table class="table mb-0">{% for r in top %}<tr><td>{{ r.designation }}</td><td class="text-end">{{ r.qte }}</td></tr>{% endfor %}</table></div></div>
+<div class="col-md-6"><div class="card"><div class="card-header">Stocks faibles</div><table class="table mb-0">{% for r in faibles %}<tr><td>{{ r.designation }}</td><td class="text-end text-danger">{{ r.stock_actuel }} / seuil {{ r.seuil_alerte }}</td></tr>{% else %}<tr><td>Aucun</td></tr>{% endfor %}</table></div></div>
+<div class="col-md-6"><div class="card"><div class="card-header">Ventes par mode de paiement</div><table class="table mb-0">{% for r in modes %}<tr><td>{{ r.libelle }}</td><td>{{ r.n }}</td><td class="text-end">{{ r.total }} FCFA</td></tr>{% endfor %}</table></div></div></div>{% endblock %}

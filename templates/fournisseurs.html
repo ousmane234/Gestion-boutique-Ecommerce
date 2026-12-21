@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Approvisionnement{% endblock %}{% block content %}
+<h1 class="h3 mb-3">Fournisseurs et approvisionnements</h1>
+<div class="row g-3 mb-4"><div class="col-md-6"><form method="post" class="card card-body"><h2 class="h6">Nouveau fournisseur</h2>
+<input class="form-control mb-2" name="nom" placeholder="Nom" required><input class="form-control mb-2" name="telephone" placeholder="Téléphone" required><input class="form-control mb-2" name="adresse" placeholder="Adresse"><button class="btn btn-outline-dark">Ajouter</button></form></div>
+<div class="col-md-6"><form method="post" action="{{ url_for('approvisionner') }}" class="card card-body"><h2 class="h6">Enregistrer un approvisionnement</h2>
+<select class="form-select mb-2" name="fournisseur" required>{% for f in fournisseurs %}<option value="{{ f.id_fournisseur }}">{{ f.nom }}</option>{% endfor %}</select>
+<select class="form-select mb-2" name="produit">{% for p in produits %}<option value="{{ p.id_produit }}">{{ p.designation }}</option>{% endfor %}</select>
+<div class="row g-2 mb-2"><div class="col"><input class="form-control" type="number" min="1" name="quantite" placeholder="Quantité" required></div><div class="col"><input class="form-control" type="number" step="0.01" min="0.01" name="prix_achat" placeholder="Prix d'achat" required></div></div>
+<button class="btn btn-success">Enregistrer (le stock augmente)</button></form></div></div>
+<table class="table table-sm bg-white"><tr><th>N°</th><th>Date</th><th>Fournisseur</th><th>Produit</th><th>Qté</th><th>Prix d'achat</th></tr>
+{% for a in appros %}<tr><td>{{ a.id_appro }}</td><td>{{ a.date_appro.strftime('%d/%m/%Y') }}</td><td>{{ a.nom }}</td><td>{{ a.designation }}</td><td>{{ a.quantite }}</td><td>{{ a.prix_achat }}</td></tr>{% endfor %}</table>{% endblock %}

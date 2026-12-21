@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Panier{% endblock %}{% block content %}
+<h1 class="h3 mb-3">Mon panier</h1>
+{% if lignes %}<form method="post"><div class="table-responsive"><table class="table bg-white">
+<tr><th>Produit</th><th>Prix</th><th>Quantité (0 = retirer)</th><th class="text-end">Sous-total</th></tr>
+{% for l in lignes %}<tr><td>{{ l.designation }}</td><td>{{ l.prix_vente }}</td>
+<td><input type="number" min="0" max="{{ l.stock_actuel }}" name="q{{ l.id_produit }}" value="{{ l.quantite }}" class="form-control" style="max-width:100px"></td>
+<td class="text-end">{{ l.sous_total }}</td></tr>{% endfor %}
+<tr class="fw-bold"><td colspan="3">Total</td><td class="text-end">{{ total }} FCFA</td></tr></table></div>
+<button class="btn btn-outline-secondary">Mettre à jour</button>
+<a class="btn btn-success" href="{{ url_for('commander') }}">Commander</a></form>
+{% else %}<p>Votre panier est vide. <a href="{{ url_for('catalogue') }}">Voir le catalogue</a></p>{% endif %}{% endblock %}

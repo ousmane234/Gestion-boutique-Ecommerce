@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Mes livraisons{% endblock %}{% block content %}
+<h1 class="h3 mb-3">Mes livraisons</h1>
+{% for l in livraisons %}<div class="card mb-2"><div class="card-body d-flex justify-content-between flex-wrap gap-2"><div>
+<strong>Commande n°{{ l.id_commande }}</strong> – <span class="badge text-bg-secondary">{{ l.statut }}</span><br>
+{{ l.prenom }} {{ l.nom }} – {{ l.telephone }}<br>{{ l.rue or '' }} {{ l.quartier }}, {{ l.ville }} {{ '(' ~ l.repere ~ ')' if l.repere }}<br>
+{% if l.paiement=='réussi' %}<span class="text-success">Déjà payée</span>{% else %}<strong class="text-danger">À encaisser : {{ l.montant }} FCFA</strong>{% endif %}</div>
+{% if l.statut=='expédiée' %}<form method="post" action="{{ url_for('livrer', lid=l.id_livraison) }}"><button class="btn btn-success">Confirmer la remise{{ ' et l\'encaissement' if l.paiement!='réussi' }}</button></form>{% elif l.statut=='affectée' %}<span class="text-muted">En attente d'expédition</span>{% endif %}
+</div></div>{% else %}<p>Aucune livraison.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Commande {{ cid }}{% endblock %}{% block content %}
+<h1 class="h3 mb-3">Commande n°{{ cid }}</h1>
+<table class="table bg-white"><tr><th>Produit</th><th>Quantité</th><th>Prix unitaire</th><th class="text-end">Sous-total</th></tr>
+{% for l in lignes %}<tr><td>{{ l.designation }}</td><td>{{ l.quantite }}</td><td>{{ l.prix_unitaire }}</td><td class="text-end">{{ l.sous_total }}</td></tr>{% endfor %}
+<tr class="fw-bold"><td colspan="3">Total</td><td class="text-end">{{ total }} FCFA</td></tr></table>
+<a href="javascript:history.back()">← Retour</a>{% endblock %}

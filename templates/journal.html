@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Journal du stock{% endblock %}{% block content %}
+<h1 class="h3 mb-3">Journal des mouvements de stock</h1>
+<table class="table table-sm bg-white"><tr><th>Date</th><th>Produit</th><th>Type</th><th>Quantité</th></tr>
+{% for m in mouvements %}<tr><td>{{ m.date_mouvement.strftime('%d/%m/%Y %H:%M') }}</td><td>{{ m.designation }}</td><td>{{ m.type }}</td><td class="{{ 'text-danger' if m.quantite<0 else 'text-success' }}">{{ m.quantite }}</td></tr>{% endfor %}</table>{% endblock %}
